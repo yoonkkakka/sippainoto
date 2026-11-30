@@ -675,6 +675,9 @@ const PET_SPEECH_LINES = {
     "루나: 흥, 한참 기다렸단 말이에요!",
     "루나: 삐졌어요. 쓰다듬어주세요.",
     "루나: 너무 오랜만이잖아요!",
+    "루나: 다른 데 보지 말고... 저만 봐주세요.",
+    "루나: 안 보이면 불안해져요. 어디 안 갈 거죠?",
+    "루나: 저 말고 딴 생각하고 있었죠.",
   ],
 };
 
@@ -941,6 +944,15 @@ function showLoveEasterEgg() {
   });
 }
 
+function showYandereEasterEgg() {
+  showEasterOverlay({
+    icon: "👁️",
+    title: "...어디 갔었어요?",
+    body: "걱정했잖아요. 이제 어디도 가지 마요.<br />저만 바라봐 주세요, 알았죠?",
+    emojis: ["🖤", "🔒", "👁️", "✦"],
+  });
+}
+
 function showReverseEasterEgg() {
   document.body.style.transition = "transform 0.4s ease";
   document.body.style.transform = "rotate(180deg)";
@@ -956,6 +968,7 @@ const EASTER_SEQUENCES = [
   },
   { keys: ["s", "a", "d"], action: showSadEasterEgg },
   { keys: ["l", "o", "v", "e"], action: showLoveEasterEgg },
+  { keys: ["m", "i", "n", "e"], action: showYandereEasterEgg },
   {
     keys: ["arrowdown", "arrowdown", "arrowup", "arrowup", "arrowright", "arrowleft", "arrowright", "arrowleft", "a", "b"],
     action: showReverseEasterEgg,
