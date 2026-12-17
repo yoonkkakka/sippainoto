@@ -1015,6 +1015,15 @@ function showLottoEasterEgg() {
   });
 }
 
+function showDietEasterEgg() {
+  showEasterOverlay({
+    icon: "🍰",
+    title: "다이어트는 내일부터죠",
+    body: "오늘 먹은 건 내일의 제가 책임질 거예요.<br />일단 오늘은 맛있게 먹었으니 그걸로 충분해요.",
+    emojis: ["🍰", "🍔", "🧁", "😋"],
+  });
+}
+
 function showReverseEasterEgg() {
   document.body.style.transition = "transform 0.4s ease";
   document.body.style.transform = "rotate(180deg)";
@@ -1033,6 +1042,7 @@ const EASTER_SEQUENCES = [
   { keys: ["m", "i", "n", "e"], action: showYandereEasterEgg },
   { keys: ["k", "b", "o"], action: showKBOEasterEgg },
   { keys: ["l", "o", "t", "t", "o"], action: showLottoEasterEgg },
+  { keys: ["d", "i", "e", "t"], action: showDietEasterEgg },
   {
     keys: ["arrowdown", "arrowdown", "arrowup", "arrowup", "arrowright", "arrowleft", "arrowright", "arrowleft", "a", "b"],
     action: showReverseEasterEgg,
