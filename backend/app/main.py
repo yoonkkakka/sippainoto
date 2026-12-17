@@ -36,6 +36,18 @@ app.include_router(pet.router)
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
+@app.middleware("http")
+async def no_browser_cache_for_frontend(request, call_next):
+    """Cache-Control이 없으면 브라우저가 Last-Modified만으로 며칠씩
+    오래된 app.js/index.html을 멋대로 캐싱해버린다. 배포 직후에도
+    사용자 화면엔 예전 코드가 보이는 원인이라, 매번 ETag로
+    재검증하도록 강제한다."""
+    response = await call_next(request)
+    if request.url.path == "/" or request.url.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 @app.get("/health")
 async def health_check() -> dict:
     return {"status": "ok"}
