@@ -1024,6 +1024,79 @@ function showDietEasterEgg() {
   });
 }
 
+const KBO_TEAM_EASTER_EGGS = [
+  {
+    keys: ["b", "e", "a", "r", "s"],
+    icon: "🐻",
+    title: "화수분 야구의 전설이죠",
+    body: "어디서 또 이런 선수가 나타난 거예요?<br />두산은 역시 화수분이에요.",
+    emojis: ["🐻", "⚾", "🧢", "✨"],
+  },
+  {
+    keys: ["t", "w", "i", "n", "s"],
+    icon: "🏆",
+    title: "이제 LG는 LG 안 해요",
+    body: "신바람 야구로 드디어 증명했잖아요.<br />그 오랜 기다림, 다 보람 있었어요.",
+    emojis: ["🏆", "💙", "⚾", "✨"],
+  },
+  {
+    keys: ["t", "i", "g", "e", "r", "s"],
+    icon: "🐯",
+    title: "타이거즈는 원래 가을의 전설이죠",
+    body: "V12을 향해 가는 중인 거, 다 알고 있어요.",
+    emojis: ["🐯", "⚾", "🔥", "✨"],
+  },
+  {
+    keys: ["l", "i", "o", "n", "s"],
+    icon: "🦁",
+    title: "왕조의 자존심이잖아요",
+    body: "사자후 한 번 질러볼까요. 삼성은 늘 그래왔으니까요.",
+    emojis: ["🦁", "⚾", "👑", "✨"],
+  },
+  {
+    keys: ["g", "i", "a", "n", "t", "s"],
+    icon: "⚓",
+    title: "DTD요? 그래도 사직 함성은 최고죠",
+    body: "오늘 지더라도, 내일 다시 응원하면 되잖아요.",
+    emojis: ["⚓", "⚾", "🔥", "✨"],
+  },
+  {
+    keys: ["h", "e", "r", "o", "e", "s"],
+    icon: "🦸",
+    title: "신인 발굴은 역시 히어로즈죠",
+    body: "복덩이들이 가득한 팀, 올해는 누가 터질까요.",
+    emojis: ["🦸", "⚾", "⭐", "✨"],
+  },
+  {
+    keys: ["e", "a", "g", "l", "e", "s"],
+    icon: "🦅",
+    title: "한화는 사랑이니까요",
+    body: "지더라도 응원하는 마음은 변하지 않잖아요.<br />그게 진짜 팬이죠.",
+    emojis: ["🦅", "🧡", "⚾", "✨"],
+  },
+  {
+    keys: ["d", "i", "n", "o", "s"],
+    icon: "🦖",
+    title: "공룡은 쉬지 않아요",
+    body: "창단 10년도 안 돼서 우승했잖아요.<br />그 저력, 어디 안 가요.",
+    emojis: ["🦖", "⚾", "💚", "✨"],
+  },
+  {
+    keys: ["l", "a", "n", "d", "e", "r", "s"],
+    icon: "⚡",
+    title: "쓱― 하고 이기는 거죠",
+    body: "최강 몬스터즈, 오늘도 화이팅이에요.",
+    emojis: ["⚡", "⚾", "🔴", "✨"],
+  },
+  {
+    keys: ["w", "i", "z"],
+    icon: "🧙",
+    title: "위즈는 매직이잖아요",
+    body: "마법처럼 이기는 날, 오늘일지도 몰라요.",
+    emojis: ["🧙", "⚾", "✨", "🌟"],
+  },
+];
+
 function showReverseEasterEgg() {
   document.body.style.transition = "transform 0.4s ease";
   document.body.style.transform = "rotate(180deg)";
@@ -1043,6 +1116,11 @@ const EASTER_SEQUENCES = [
   { keys: ["k", "b", "o"], action: showKBOEasterEgg },
   { keys: ["l", "o", "t", "t", "o"], action: showLottoEasterEgg },
   { keys: ["d", "i", "e", "t"], action: showDietEasterEgg },
+  ...KBO_TEAM_EASTER_EGGS.map((team) => ({
+    keys: team.keys,
+    action: () =>
+      showEasterOverlay({ icon: team.icon, title: team.title, body: team.body, emojis: team.emojis }),
+  })),
   {
     keys: ["arrowdown", "arrowdown", "arrowup", "arrowup", "arrowright", "arrowleft", "arrowright", "arrowleft", "a", "b"],
     action: showReverseEasterEgg,
