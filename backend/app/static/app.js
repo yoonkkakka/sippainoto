@@ -1006,6 +1006,15 @@ function showKBOEasterEgg() {
   });
 }
 
+function showLottoEasterEgg() {
+  showEasterOverlay({
+    icon: "🎟️",
+    title: "이번 주도 5개 틀렸네요",
+    body: "그래도 인생 뭐 있나요, 1등은 다음 주에.<br />이것도 당신의 소중한 실패작으로 기록해둘게요.",
+    emojis: ["🎟️", "💸", "🍀", "✨"],
+  });
+}
+
 function showReverseEasterEgg() {
   document.body.style.transition = "transform 0.4s ease";
   document.body.style.transform = "rotate(180deg)";
@@ -1023,6 +1032,7 @@ const EASTER_SEQUENCES = [
   { keys: ["l", "o", "v", "e"], action: showLoveEasterEgg },
   { keys: ["m", "i", "n", "e"], action: showYandereEasterEgg },
   { keys: ["k", "b", "o"], action: showKBOEasterEgg },
+  { keys: ["l", "o", "t", "t", "o"], action: showLottoEasterEgg },
   {
     keys: ["arrowdown", "arrowdown", "arrowup", "arrowup", "arrowright", "arrowleft", "arrowright", "arrowleft", "a", "b"],
     action: showReverseEasterEgg,
