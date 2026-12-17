@@ -997,6 +997,15 @@ function showYandereEasterEgg() {
   });
 }
 
+function showKBOEasterEgg() {
+  showEasterOverlay({
+    icon: "⚾",
+    title: "오늘 경기도 한 편의 실패작이었네요",
+    body: "9회말 2아웃에서도 역전을 믿었잖아요.<br />그게 지든 이기든, 내일 또 경기가 있다는 거예요.",
+    emojis: ["⚾", "🧢", "🔥", "🏟️"],
+  });
+}
+
 function showReverseEasterEgg() {
   document.body.style.transition = "transform 0.4s ease";
   document.body.style.transform = "rotate(180deg)";
@@ -1013,6 +1022,7 @@ const EASTER_SEQUENCES = [
   { keys: ["s", "a", "d"], action: showSadEasterEgg },
   { keys: ["l", "o", "v", "e"], action: showLoveEasterEgg },
   { keys: ["m", "i", "n", "e"], action: showYandereEasterEgg },
+  { keys: ["k", "b", "o"], action: showKBOEasterEgg },
   {
     keys: ["arrowdown", "arrowdown", "arrowup", "arrowup", "arrowright", "arrowleft", "arrowright", "arrowleft", "a", "b"],
     action: showReverseEasterEgg,
