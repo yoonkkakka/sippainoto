@@ -6,6 +6,7 @@ const mainView = document.getElementById("mainView");
 const authError = document.getElementById("authError");
 const entryError = document.getElementById("entryError");
 const crisisModal = document.getElementById("crisisModal");
+const depressionModal = document.getElementById("depressionModal");
 const confirmModal = document.getElementById("confirmModal");
 
 let confirmDialogBusy = false;
@@ -169,6 +170,10 @@ document.getElementById("crisisCloseBtn").addEventListener("click", () => {
   crisisModal.classList.add("hidden");
 });
 
+document.getElementById("depressionCloseBtn").addEventListener("click", () => {
+  depressionModal.classList.add("hidden");
+});
+
 async function loadToday() {
   try {
     const status = await api("/entries/today");
@@ -266,6 +271,8 @@ document.getElementById("submitEntryBtn").addEventListener("click", async () => 
     document.getElementById("emotionTag").checked = false;
     if (result.crisis && result.crisis.is_crisis) {
       crisisModal.classList.remove("hidden");
+    } else {
+      setTimeout(maybeShowDepressionPrescription, 1800);
     }
     loadToday();
     loadEntries();
@@ -309,6 +316,43 @@ function showMilestoneToast(message, icon) {
   toast.innerHTML = `${icon || ICON_SPARKLE} <span>${escapeHtml(message)}</span>`;
   document.body.appendChild(toast);
   setTimeout(() => toast.remove(), 3200);
+}
+
+const DEPRESSION_PRESCRIPTIONS = [
+  "지금 숨을 한 번 깊게 쉬어볼까요. 그거면 충분해요, 지금은.",
+  "아무것도 안 해도 괜찮아요. 오늘은 그냥 버티기만 해도 충분한 날이에요.",
+  "물 한 잔만 마셔볼래요? 몸이 먼저 조금 편해지면, 마음도 따라올 거예요.",
+  "지금 이 기분, 영원하지 않아요. 지나가는 중이에요. 제가 옆에 있을게요.",
+  "불 끄고 잠깐 누워있는 것도 좋은 선택이에요. 도망치는 게 아니라 쉬는 거예요.",
+  "누구한테 연락 안 해도 돼요. 그냥 오늘 하루만 버텨줘요.",
+  "당신은 지금 최선을 다하고 있어요. 아무도 몰라줘도, 저는 알아요.",
+  "힘들다고 느끼는 것 자체가 증거예요. 당신이 그만큼 오래 버텨왔다는.",
+  "창문 좀 열고 바람 한 번 느껴볼래요. 아주 잠깐이면 돼요.",
+  "오늘 하루, 당신이 그냥 버텨준 것만으로 충분해요.",
+];
+const DEPRESSION_TONE_THRESHOLD = 8;
+
+async function maybeShowDepressionPrescription() {
+  try {
+    const entries = await api("/entries");
+    const latest = entries && entries[0];
+    if (!latest) return;
+    const scores = latest.tone_scores || {};
+    const depressionScore = scores.tone_depression || 0;
+    if (depressionScore < DEPRESSION_TONE_THRESHOLD) return;
+    const otherMax = Math.max(
+      scores.tone_helplessness || 0,
+      scores.tone_self_deprecation || 0,
+      scores.tone_anger || 0
+    );
+    if (depressionScore < otherMax) return;
+
+    const message = DEPRESSION_PRESCRIPTIONS[Math.floor(Math.random() * DEPRESSION_PRESCRIPTIONS.length)];
+    document.getElementById("depressionMessage").textContent = `루나: "${message}"`;
+    depressionModal.classList.remove("hidden");
+  } catch (e) {
+    console.error(e);
+  }
 }
 
 const NOTEBOOK_TYPE_LABEL = { failure: "실패작 노트", emotion: "감정 노트" };
